@@ -1,12 +1,12 @@
 :root {
-  --bg: #090c10;
-  --bg2: #0d1117;
-  --surface: #111520;
-  --accent: #00e5a0;
-  --accent2: #ff6b35;
-  --accent3: #4d9fff;
-  --text: #eef0f5;
-  --muted: #6b7280;
+  --bg: #0a0a0a;
+  --bg2: #111111;
+  --surface: #181818;
+  --accent: #ffffff;
+  --accent2: #bdbdbd;
+  --accent3: #8a8a8a;
+  --text: #f2f2f2;
+  --muted: #8c8c8c;
   --border: rgba(255, 255, 255, 0.06);
 }
 
@@ -54,7 +54,7 @@ body {
   .cursor-ring {
     width: 30px;
     height: 30px;
-    border: 1px solid rgba(0, 229, 160, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.4);
     border-radius: 50%;
     position: fixed;
     pointer-events: none;
@@ -73,15 +73,6 @@ body {
   display: none;
 }
 
-/* ── PARTICLES ── */
-#particles {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  overflow: hidden;
-}
-
 /* ── NAV ── */
 nav {
   position: fixed;
@@ -93,7 +84,7 @@ nav {
   justify-content: space-between;
   align-items: center;
   padding: 24px 64px;
-  background: rgba(9, 12, 16, 0.7);
+  background: rgba(10, 10, 10, 0.7);
   backdrop-filter: blur(20px);
   border-bottom: 1px solid var(--border);
 }
@@ -288,10 +279,10 @@ nav {
 }
 .btn-primary {
   background: var(--accent);
-  color: #090c10;
+  color: #0a0a0a;
 }
 .btn-primary:hover {
-  box-shadow: 0 8px 32px rgba(0, 229, 160, 0.3);
+  box-shadow: 0 8px 32px rgba(255, 255, 255, 0.3);
 }
 .btn-outline {
   background: transparent;
@@ -552,7 +543,7 @@ section {
 
 .services-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 1px;
   background: var(--border);
   border: 1px solid var(--border);
@@ -567,7 +558,7 @@ section {
   position: relative;
 }
 .service-card:hover {
-  background: #161b2a;
+  background: #222222;
 }
 
 .service-num {
@@ -579,6 +570,7 @@ section {
   margin-bottom: 20px;
 }
 .service-icon {
+  filter: grayscale(1);
   font-size: 1.6rem;
   margin-bottom: 16px;
 }
@@ -615,14 +607,14 @@ section {
   font-family: "Syne", sans-serif;
   font-size: 3rem;
   font-weight: 800;
-  color: #090c10;
+  color: #0a0a0a;
   line-height: 1;
   letter-spacing: -1px;
 }
 .stat-label {
   font-size: 0.78rem;
   font-weight: 600;
-  color: rgba(9, 12, 16, 0.55);
+  color: rgba(10, 10, 10, 0.55);
   letter-spacing: 2px;
   text-transform: uppercase;
   margin-top: 8px;
@@ -693,7 +685,7 @@ section {
   margin-top: 6px;
   padding: 13px 48px;
   background: var(--accent);
-  color: #090c10;
+  color: #0a0a0a;
   border: none;
   border-radius: 4px;
   font-family: "JetBrains Mono", monospace;
@@ -708,7 +700,7 @@ section {
 }
 .form-submit:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 30px rgba(0, 229, 160, 0.3);
+  box-shadow: 0 8px 30px rgba(255, 255, 255, 0.3);
 }
 
 /* ── FOOTER ── */

@@ -31,14 +31,14 @@ if (isMouseDevice) {
       cursor.style.height = "14px";
       ring.style.width = "44px";
       ring.style.height = "44px";
-      ring.style.borderColor = "rgba(0,229,160,0.7)";
+      ring.style.borderColor = "rgba(255, 255, 255,0.7)";
     });
     el.addEventListener("mouseleave", () => {
       cursor.style.width = "8px";
       cursor.style.height = "8px";
       ring.style.width = "30px";
       ring.style.height = "30px";
-      ring.style.borderColor = "rgba(0,229,160,0.4)";
+      ring.style.borderColor = "rgba(255, 255, 255,0.4)";
     });
   });
 }
@@ -59,55 +59,6 @@ function closeDrawer() {
   overlay.classList.remove("open");
 }
 
-// ── PARTICLES ──
-const canvas = document.getElementById("particles");
-const ctx = canvas.getContext("2d");
-let W,
-  H,
-  pts = [];
-const COLORS = ["#00e5a0", "#4d9fff", "#ff6b35", "#ffffff"];
-
-function resize() {
-  W = canvas.width = window.innerWidth;
-  H = canvas.height = window.innerHeight;
-}
-window.addEventListener("resize", resize);
-resize();
-
-function randPt() {
-  return {
-    x: Math.random() * W,
-    y: Math.random() * H,
-    r: Math.random() * 2.5 + 1,
-    vx: (Math.random() - 0.5) * 0.18,
-    vy: (Math.random() - 0.5) * 0.18,
-    color: COLORS[Math.floor(Math.random() * COLORS.length)],
-    alpha: Math.random() * 0.5 + 0.15,
-  };
-}
-
-for (let i = 0; i < 90; i++) pts.push(randPt());
-
-function drawParticles() {
-  ctx.clearRect(0, 0, W, H);
-  pts.forEach((p) => {
-    p.x += p.vx;
-    p.y += p.vy;
-    if (p.x < 0) p.x = W;
-    if (p.x > W) p.x = 0;
-    if (p.y < 0) p.y = H;
-    if (p.y > H) p.y = 0;
-    ctx.beginPath();
-    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-    ctx.fillStyle = p.color;
-    ctx.globalAlpha = p.alpha;
-    ctx.fill();
-  });
-  ctx.globalAlpha = 1;
-  requestAnimationFrame(drawParticles);
-}
-drawParticles();
-
 // ── EMAILJS ──
 emailjs.init("rIdp-xszFQQNSLfn4");
 
@@ -124,7 +75,7 @@ contactForm.addEventListener("submit", function (e) {
 
   if (!name || !email || !message) {
     feedback.style.display = "block";
-    feedback.style.color = "#ff6b35";
+    feedback.style.color = "#bdbdbd";
     feedback.textContent = "⚠ Please fill in all fields.";
     return;
   }
@@ -148,7 +99,7 @@ contactForm.addEventListener("submit", function (e) {
       submitBtn.disabled = false;
       submitBtn.style.opacity = "1";
       feedback.style.display = "block";
-      feedback.style.color = "#00e5a0";
+      feedback.style.color = "#ffffff";
       feedback.textContent = "✓ Message sent! I'll get back to you soon.";
       contactForm.reset();
     })
@@ -157,7 +108,7 @@ contactForm.addEventListener("submit", function (e) {
       submitBtn.disabled = false;
       submitBtn.style.opacity = "1";
       feedback.style.display = "block";
-      feedback.style.color = "#ff6b35";
+      feedback.style.color = "#bdbdbd";
       feedback.textContent = "✗ Something went wrong. Please try again.";
       console.error("EmailJS error:", error);
     });
