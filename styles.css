@@ -32,9 +32,6 @@ body {
 
 /* ── CUSTOM CURSOR (desktop only) ── */
 @media (hover: hover) and (pointer: fine) {
-  body {
-    cursor: none;
-  }
   .cursor {
     width: 8px;
     height: 8px;
